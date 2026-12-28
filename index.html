@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta name="description" content="MyStudyDiary — your gentle space to learn, grow and organise your academic journey.">
+  <title>MyStudyDiary — Your academic journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">✿</span>
+        <span><strong>my study diary</strong><small>little steps, big dreams</small></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-link" data-page="subjects"><span class="nav-icon">▤</span> My subjects</button>
+        <button class="nav-link" data-page="planner"><span class="nav-icon">▦</span> Study planner</button>
+        <button class="nav-link" data-page="tasks"><span class="nav-icon">✓</span> Tasks & homework</button>
+        <button class="nav-link" data-page="grades"><span class="nav-icon">↗</span> Grades tracker</button>
+        <button class="nav-link" data-page="notes"><span class="nav-icon">▧</span> Notes library</button>
+        <button class="nav-link" data-page="focus"><span class="nav-icon">◷</span> Focus room</button>
+      </nav>
+      <div class="side-label side-label-lower">YOUR JOURNEY</div>
+      <div class="journey-card">
+        <div class="journey-flower">✿</div>
+        <strong>One day at a time.</strong>
+        <p>Every little study session is progress.</p>
+        <div class="journey-line"><span id="weekProgress"></span></div>
+        <small id="weekProgressText">Your week is waiting for you</small>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar">S</div><div><strong>My study space</strong><small>Grade 10 · CNISE</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>MyStudyDiary</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions">
+          <div class="today-pill"><span>☼</span><span id="todayDate"></span></div>
+          <button class="icon-button" id="quickAdd" title="Add a task">＋</button>
+          <div class="avatar top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><div class="eyebrow">MONDAY MOTIVATION, EVERY DAY <span>✧</span></div><h1>Your journey, <em>your pace.</em></h1><p class="subheading">A calm little corner to plan, learn and celebrate your progress.</p></div>
+          <div class="welcome-art"><span class="sun">☼</span><span class="art-flower">✿</span><span class="art-star">✧</span><div class="art-note">you've got this!</div></div>
+        </div>
+        <div class="quote-strip"><span>✧</span><p id="dailyQuote">Small progress is still progress. Keep going.</p><span>✧</span></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR ACADEMIC SNAPSHOT</span><h2>A little overview</h2></div><button class="text-button" data-go="grades">View progress <span>→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-pink"><div class="stat-top"><span>Subjects</span><span class="stat-icon">▤</span></div><strong id="statSubjects">6</strong><small>in your learning journey</small></article>
+          <article class="stat-card stat-blue"><div class="stat-top"><span>Tasks left</span><span class="stat-icon">✓</span></div><strong id="statTasks">0</strong><small>little things to complete</small></article>
+          <article class="stat-card stat-green"><div class="stat-top"><span>Completed</span><span class="stat-icon">✿</span></div><strong id="statDone">0</strong><small>tasks you've finished</small></article>
+          <article class="stat-card stat-lilac"><div class="stat-top"><span>Study time</span><span class="stat-icon">◷</span></div><strong id="statHours">0h</strong><small>recorded focus time</small></article>
+        </div>
+        <div class="home-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">STAY ON TRACK</span><h3>Today's to-do list</h3></div><button class="round-add" id="addTaskHome">＋</button></div>
+            <div id="todayTasks" class="task-list"></div>
+            <button class="panel-footer" data-go="tasks">See all tasks <span>→</span></button>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR LEARNING</span><h3>Subject corner</h3></div><button class="plain-arrow" data-go="subjects">View all →</button></div>
+            <div id="homeSubjects" class="subject-mini-list"></div>
+          </article>
+        </div>
+        <div class="home-grid lower-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">COMING UP</span><h3>Next on your calendar</h3></div><button class="plain-arrow" data-go="planner">Open planner →</button></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </article>
+          <article class="soft-reminder"><div class="reminder-spark">✧</div><span class="eyebrow">A GENTLE REMINDER</span><h3>You don't have to do it all today.</h3><p>Choose one small thing, give it your attention, and let that be enough for now.</p><span class="reminder-flower">✿</span></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-subjects">
+        <div class="page-intro"><div><span class="eyebrow">YOUR LEARNING COLLECTION</span><h1>My <em>subjects.</em></h1><p class="subheading">All your subjects, notes and learning goals in one place.</p></div><button class="primary-button" id="addSubject">＋ Add subject</button></div>
+        <div class="filter-row"><span id="subjectCount">6 subjects</span><span class="muted">Choose a subject to explore its study space.</span></div>
+        <div class="subjects-grid" id="subjectsGrid"></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-intro"><div><span class="eyebrow">MAKE ROOM FOR WHAT MATTERS</span><h1>Study <em>planner.</em></h1><p class="subheading">A clear plan makes busy days feel a little lighter.</p></div><button class="primary-button" id="addPlannerTask">＋ Plan a session</button></div>
+        <div class="planner-layout">
+          <article class="panel calendar-panel"><div class="calendar-head"><button class="calendar-arrow" id="prevMonth">‹</button><h3 id="monthLabel"></h3><button class="calendar-arrow" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="dot pink-dot"></i> Study session</span><span><i class="dot blue-dot"></i> Homework</span></div></article>
+          <article class="panel selected-day-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR SCHEDULE</span><h3 id="selectedDateTitle">Selected day</h3></div><button class="round-add" id="addDayTask">＋</button></div><div id="selectedDayEvents" class="task-list"></div></article>
+        </div>
+        <div class="panel week-panel"><div class="panel-heading"><div><span class="eyebrow">A QUICK LOOK AHEAD</span><h3>Your upcoming sessions</h3></div></div><div id="plannerUpcoming" class="upcoming-list"></div></div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-intro"><div><span class="eyebrow">ONE THING AT A TIME</span><h1>Tasks & <em>homework.</em></h1><p class="subheading">Write it down, take it step by step, and tick it off.</p></div><button class="primary-button" id="addTaskPage">＋ Add a task</button></div>
+        <div class="task-filters"><button class="filter-chip active" data-filter="all">All tasks</button><button class="filter-chip" data-filter="pending">To do</button><button class="filter-chip" data-filter="done">Completed</button></div>
+        <div class="panel"><div id="allTasks" class="full-task-list"></div></div>
+      </section>
+
+      <section class="page" id="page-grades">
+        <div class="page-intro"><div><span class="eyebrow">NOTICE HOW FAR YOU'VE COME</span><h1>Grades <em>tracker.</em></h1><p class="subheading">Keep your results together and celebrate every improvement.</p></div><button class="primary-button" id="addGrade">＋ Add a result</button></div>
+        <div class="grade-summary-grid"><article class="grade-summary"><span>Recorded results</span><strong id="gradeCount">0</strong><small>across all subjects</small></article><article class="grade-summary"><span>Overall average</span><strong id="gradeAverage">—</strong><small>based on entered results</small></article><article class="grade-summary"><span>Personal goal</span><strong id="gradeGoal">A*</strong><small>keep working at your pace</small></article></div>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR RESULTS</span><h3>Academic record</h3></div></div><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Assessment</th><th>Score</th><th>Date</th><th></th></tr></thead><tbody id="gradesTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-intro"><div><span class="eyebrow">YOUR LITTLE KNOWLEDGE LIBRARY</span><h1>Notes <em>library.</em></h1><p class="subheading">Save explanations, reminders and ideas you want to revisit.</p></div><button class="primary-button" id="addNote">＋ New note</button></div>
+        <div class="notes-toolbar"><input id="noteSearch" class="search-input" placeholder="⌕  Search your notes..." aria-label="Search notes"><span id="noteCount" class="muted"></span></div><div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <section class="page" id="page-focus">
+        <div class="focus-intro"><span class="eyebrow">A LITTLE TIME JUST FOR YOU</span><h1>Welcome to your <em>focus room.</em></h1><p class="subheading">Take a breath. Pick one goal. Begin when you're ready.</p></div>
+        <div class="focus-layout"><article class="focus-card"><div class="focus-orbit">✿</div><span class="eyebrow">FOCUS SESSION</span><div class="timer-display" id="timerDisplay">25:00</div><p id="timerStatus">A fresh start is always possible.</p><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="45">45 min</button><button class="preset" data-minutes="60">60 min</button></div><div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="secondary-button" id="timerReset">Reset</button></div><div class="focus-note">✧ &nbsp; Rest your eyes and stretch during breaks.</div></article><article class="panel focus-side"><span class="eyebrow">YOUR FOCUS HABITS</span><h3>Small sessions add up.</h3><div class="focus-stat"><span>Minutes focused today</span><strong id="focusToday">0 min</strong></div><div class="focus-stat"><span>Total focus sessions</span><strong id="focusSessions">0</strong></div><div class="focus-tip"><span>☁</span><div><strong>A tiny tip</strong><p>Put your phone away, keep some water nearby, and focus on just one task.</p></div></div></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="eyebrow">MAKE THIS SPACE YOURS</span><h1>Your <em>settings.</em></h1><p class="subheading">A few details to make your diary feel like home.</p></div></div>
+        <div class="settings-layout"><article class="panel settings-panel"><span class="eyebrow">YOUR PROFILE</span><h3>About your study journey</h3><label class="field-label">Your display name<input id="settingName" class="form-input" placeholder="Your name"></label><label class="field-label">School<input id="settingSchool" class="form-input" placeholder="Your school"></label><label class="field-label">Grade / year<input id="settingGrade" class="form-input" placeholder="e.g. Grade 10"></label><button class="primary-button" id="saveSettings">Save details</button></article><article class="panel settings-panel"><span class="eyebrow">YOUR DATA</span><h3>Your diary, your control</h3><p class="muted settings-copy">Your subjects, tasks, grades and notes are saved in this browser on this device. This version does not have an online account or automatic cross-device syncing.</p><button class="secondary-button" id="exportData">Download a backup</button><label class="secondary-button import-label">Import a backup<input type="file" id="importData" accept="application/json" hidden></label><p class="tiny-note">Keep a backup when switching devices or browsers.</p></article></div>
+      </section>
+
+      <footer class="app-footer"><span>Made for your dreams, one page at a time.</span><span>my study diary <b>✿</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow">A LITTLE STEP FORWARD</span><h3 id="modalTitle">Add something</h3></div><button class="modal-close" id="modalClose" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="modalCancel">Cancel</button><button type="submit" class="primary-button">Save</button></div></form></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
