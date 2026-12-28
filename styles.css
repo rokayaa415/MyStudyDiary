@@ -15,3 +15,7 @@
 /* Notes library filters */
 .notes-toolbar{gap:10px;flex-wrap:wrap}.note-subject-filter{width:auto;min-width:145px;max-width:220px;padding:10px 12px}
 @media(max-width:540px){.notes-toolbar .search-input,.notes-toolbar .note-subject-filter{max-width:none;width:100%}}
+
+/* Three clear syllabus states: learn, review, mastered */
+.outcome-row.status-row{align-items:center}.outcome-row.status-row label{min-width:0}.outcome-status{width:auto;max-width:150px;border:1px solid transparent;border-radius:999px;padding:8px 10px;font-size:10px;font-weight:800;outline:none}.outcome-status.status-learn{background:#fae9e9;color:#b86d70;border-color:#f3d5d5}.outcome-status.status-review{background:#fff3d9;color:#a78039;border-color:#f3e5bd}.outcome-status.status-mastered{background:#e8f3e8;color:#628968;border-color:#d7e9d8}
+@media(max-width:600px){.outcome-row.status-row{flex-wrap:wrap}.outcome-row.status-row label{flex-basis:100%}.outcome-status{max-width:none;flex:1}}
