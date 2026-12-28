@@ -85,7 +85,7 @@ function openRichNote(note=null){
  editingNoteId=note?.id||null;$("#editorTitle").value=note?.title||"";
  $("#editorSubject").innerHTML='<option value="General">General</option>'+data.subjects.map(s=>'<option>'+escapeHTML(s.name)+'</option>').join("");$("#editorSubject").value=note?.subject||"General";
  $("#noteContent").innerHTML=note?.body||"";activeNoteTheme=note?.theme||"pink";
- $(".note-theme").forEach(b=>b.classList.toggle("active",b.dataset.theme===activeNoteTheme));
+ $$(".note-theme").forEach(b=>b.classList.toggle("active",b.dataset.theme===activeNoteTheme));
  $("#notePageColor").value=note?.pageColor||noteThemes[activeNoteTheme];$("#noteWorkspace").style.setProperty("--note-paper",$("#notePageColor").value);
  const canvas=$("#noteCanvas"),ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);
  if(note?.drawing){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=note.drawing}
@@ -107,7 +107,7 @@ function saveRichNote(){
 }
 function bindNoteEditor(){
  $("#addNote").onclick=()=>openRichNote();$("#backToNotes").onclick=()=>setPage("notes");$("#saveRichNote").onclick=saveRichNote;
- $(".note-theme").forEach(b=>b.onclick=()=>{activeNoteTheme=b.dataset.theme;$(".note-theme").forEach(x=>x.classList.toggle("active",x===b));$("#notePageColor").value=noteThemes[activeNoteTheme];$("#noteWorkspace").style.setProperty("--note-paper",noteThemes[activeNoteTheme])});
+ $$(".note-theme").forEach(b=>b.onclick=()=>{activeNoteTheme=b.dataset.theme;$$(".note-theme").forEach(x=>x.classList.toggle("active",x===b));$("#notePageColor").value=noteThemes[activeNoteTheme];$("#noteWorkspace").style.setProperty("--note-paper",noteThemes[activeNoteTheme])});
  $("#notePageColor").oninput=e=>$("#noteWorkspace").style.setProperty("--note-paper",e.target.value);
  $("#fontFamily").onchange=e=>{$("#noteContent").focus();document.execCommand("fontName",false,e.target.value)};
  $("#fontSize").onchange=e=>{$("#noteContent").focus();document.execCommand("fontSize",false,e.target.value)};
