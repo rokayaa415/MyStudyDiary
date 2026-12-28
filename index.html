@@ -22,6 +22,7 @@
       <nav class="nav-list">
         <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span> Overview</button>
         <button class="nav-link" data-page="subjects"><span class="nav-icon">▤</span> My subjects</button>
+        <button class="nav-link" data-page="learning"><span class="nav-icon">✧</span> Learning outcomes</button>
         <button class="nav-link" data-page="planner"><span class="nav-icon">▦</span> Study planner</button>
         <button class="nav-link" data-page="tasks"><span class="nav-icon">✓</span> Tasks & homework</button>
         <button class="nav-link" data-page="grades"><span class="nav-icon">↗</span> Grades tracker</button>
@@ -90,6 +91,13 @@
         <div class="page-intro"><div><span class="eyebrow">YOUR LEARNING COLLECTION</span><h1>My <em>subjects.</em></h1><p class="subheading">All your subjects, notes and learning goals in one place.</p></div><button class="primary-button" id="addSubject">＋ Add subject</button></div>
         <div class="filter-row"><span id="subjectCount">6 subjects</span><span class="muted">Choose a subject to explore its study space.</span></div>
         <div class="subjects-grid" id="subjectsGrid"></div>
+      </section>
+
+      <section class="page" id="page-learning">
+        <div class="page-intro"><div><span class="eyebrow">KNOW WHAT YOU ARE WORKING TOWARDS</span><h1>Learning <em>outcomes.</em></h1><p class="subheading">Keep each subject syllabus checklist organised in one place.</p></div><button class="primary-button" id="addOutcome">＋ Add outcome</button></div>
+        <div class="learning-toolbar"><label for="learningSubject">Choose a subject</label><select id="learningSubject" class="form-select"></select></div>
+        <div class="learning-summary panel"><div><span class="eyebrow">YOUR SUBJECT CHECKLIST</span><h3 id="learningSubjectTitle">Choose a subject</h3><p id="learningProgressText" class="muted">Add the learning outcomes you need to cover.</p></div><div class="learning-progress"><div class="subject-progress"><span id="learningProgressBar"></span></div><strong id="learningProgressPercent">0%</strong></div></div>
+        <div id="learningOutcomes" class="outcomes-list"></div>
       </section>
 
       <section class="page" id="page-planner">
