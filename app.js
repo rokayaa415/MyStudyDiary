@@ -113,7 +113,7 @@ function bindNoteEditor(){
  $("#fontSize").onchange=e=>{$("#noteContent").focus();document.execCommand("fontSize",false,e.target.value)};
  $("#fontColor").oninput=e=>{$("#noteContent").focus();document.execCommand("foreColor",false,e.target.value)};
  $("#highlightColor").oninput=e=>{$("#noteContent").focus();document.execCommand("hiliteColor",false,e.target.value)};
- $(".editor-toolbar [data-command]").forEach(b=>b.onclick=()=>{$("#noteContent").focus();document.execCommand(b.dataset.command,false,null)});
+ $$(".editor-toolbar [data-command]").forEach(b=>b.onclick=()=>{$("#noteContent").focus();document.execCommand(b.dataset.command,false,null)});
  $("#addImageToNote").onclick=()=>$("#noteImageInput").click();$("#noteImageInput").onchange=e=>{insertImageFile(e.target.files[0]);e.target.value=""};setupDrawing();
 }
 
