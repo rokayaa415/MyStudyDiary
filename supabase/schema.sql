@@ -29,3 +29,20 @@ create policy "Users can update their own diary"
   with check (auth.uid() = user_id);
 
 grant select, insert, update on public.study_diaries to authenticated;
+
+-- Study Library uploads (PDFs, office documents and images).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('study-library','study-library',true,26214400,array[
+'application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+'application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation',
+'application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+'image/png','image/jpeg','image/webp','text/plain'])
+on conflict (id) do update set public=excluded.public,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
+
+drop policy if exists "Users upload their own study files" on storage.objects;
+create policy "Users upload their own study files" on storage.objects for insert to authenticated
+with check (bucket_id='study-library' and (storage.foldername(name))[1]=auth.uid()::text);
+
+drop policy if exists "Users delete their own study files" on storage.objects;
+create policy "Users delete their own study files" on storage.objects for delete to authenticated
+using (bucket_id='study-library' and (storage.foldername(name))[1]=auth.uid()::text);
