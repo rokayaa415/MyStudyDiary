@@ -1,9 +1,9 @@
 const STORE_KEY = "myStudyDiary.v1";
 const defaultSubjects = [
-  {id:"math",name:"Mathematics L1",category:"Mathematics",icon:"∑",color:"#f8e6eb",description:"Numbers, patterns and problem solving.",progress:0},
+  {id:"math",name:"Mathematics",category:"Mathematics",icon:"∑",color:"#f8e6eb",description:"Numbers, patterns and problem solving.",progress:0},
   {id:"biology",name:"Biology",category:"Science",icon:"❀",color:"#e5f0e5",description:"Discover the living world.",progress:0},
-  {id:"chemistry",name:"Chemistry L1",category:"Science",icon:"⚗",color:"#e6eff5",description:"Explore matter and reactions.",progress:0},
-  {id:"physics",name:"Physics L1",category:"Science",icon:"✧",color:"#eee8f5",description:"Understand how our universe works.",progress:0},
+  {id:"chemistry",name:"Chemistry",category:"Science",icon:"⚗",color:"#e6eff5",description:"Explore matter and reactions.",progress:0},
+  {id:"physics",name:"Physics",category:"Science",icon:"✧",color:"#eee8f5",description:"Understand how our universe works.",progress:0},
   {id:"english",name:"English",category:"Languages",icon:"Aa",color:"#f8eddf",description:"Reading, writing and communication.",progress:0},
   {id:"french",name:"French",category:"Languages",icon:"Bonjour",color:"#e8edf7",description:"Build confidence in a new language.",progress:0}
 ];
@@ -22,6 +22,9 @@ function loadData(){
   try{
     const saved=JSON.parse(localStorage.getItem(STORE_KEY));
     const loaded=saved?{...structuredClone(initial),...saved,profile:{...initial.profile,...saved.profile}}:structuredClone(initial);
+    loaded.subjects=(loaded.subjects||defaultSubjects).map(subject=>({...subject,name:({math:"Mathematics",chemistry:"Chemistry",physics:"Physics"}[subject.id]||subject.name)}));
+    const rename={"Mathematics L1":"Mathematics","Chemistry L1":"Chemistry","Physics L1":"Physics"};
+    ["tasks","grades","notes"].forEach(key=>{loaded[key]=(loaded[key]||[]).map(item=>({...item,subject:rename[item.subject]||item.subject}));});
     const seedKey="myStudyDiary.schoolOutcomesSeeded.v1";
     if(!localStorage.getItem(seedKey)){
       loaded.subjects=(loaded.subjects||[]).map(subject=>{
@@ -61,6 +64,9 @@ async function loadCloudForUser(user){
   if(error)throw error;
   if(row?.data&&typeof row.data==="object"){
    data={...structuredClone(initial),...row.data,profile:{...initial.profile,...(row.data.profile||{})}};
+   data.subjects=(data.subjects||defaultSubjects).map(subject=>({...subject,name:({math:"Mathematics",chemistry:"Chemistry",physics:"Physics"}[subject.id]||subject.name)}));
+   const rename={"Mathematics L1":"Mathematics","Chemistry L1":"Chemistry","Physics L1":"Physics"};
+   ["tasks","grades","notes"].forEach(key=>{data[key]=(data[key]||[]).map(item=>({...item,subject:rename[item.subject]||item.subject}));});
    localStorage.setItem(STORE_KEY,JSON.stringify(data));
    setCloudStatus("Logged in as "+user.email+". Your synced diary is loaded.");
    setCloudSaveStatus("Your diary is synced with this account.");
