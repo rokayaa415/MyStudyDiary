@@ -19,3 +19,5 @@
 /* Three clear syllabus states: learn, review, mastered */
 .outcome-row.status-row{align-items:center}.outcome-row.status-row label{min-width:0}.outcome-status{width:auto;max-width:150px;border:1px solid transparent;border-radius:999px;padding:8px 10px;font-size:10px;font-weight:800;outline:none}.outcome-status.status-learn{background:#fae9e9;color:#b86d70;border-color:#f3d5d5}.outcome-status.status-review{background:#fff3d9;color:#a78039;border-color:#f3e5bd}.outcome-status.status-mastered{background:#e8f3e8;color:#628968;border-color:#d7e9d8}
 @media(max-width:600px){.outcome-row.status-row{flex-wrap:wrap}.outcome-row.status-row label{flex-basis:100%}.outcome-status{max-width:none;flex:1}}
+
+.cloud-account-panel{grid-column:1/-1}.cloud-auth-actions{display:flex;gap:9px;flex-wrap:wrap}.cloud-account-panel [hidden]{display:none!important}.cloud-account-panel .field-label{max-width:480px}.cloud-account-panel button:disabled{opacity:.55;cursor:wait}
