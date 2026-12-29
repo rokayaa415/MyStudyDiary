@@ -11,7 +11,34 @@ const initial = {subjects:defaultSubjects,tasks:[],grades:[],notes:[],universiti
 let data = loadData();
 let currentPage="home", selectedDate=new Date(), calendarMonth=new Date(), calendarView="month", taskFilter="all", timerSeconds=1500, timerInterval=null, timerRunning=false, toastTimer;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function loadData(){try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));return saved?{...structuredClone(initial),...saved,profile:{...initial.profile,...saved.profile}}:structuredClone(initial)}catch{return structuredClone(initial)}}
+const starterOutcomes = {
+  math: ["Algebra","Functions","Trigonometry and bearings","Geometry","Areas and volumes","Coordinate geometry","Vectors","Graphs","Sets","Probability","Statistics","Transformation geometry","Transformations of graphs","Arithmetic","Matrices","Circles","Locus","Rules"],
+  biology: ["Diffusion, osmosis and active transport","Plant organs","Transpiration","Coordination and the endocrine system","Homeostasis","Excretion and drugs","Defence against disease","Asexual and sexual reproduction","Mitosis","Meiosis"],
+  chemistry: ["Iron extraction in the blast furnace","Zinc","Nitric acid"],
+  physics: ["Waves","Acceleration and interpreting acceleration graphs"],
+  english: ["Reading","Writing","Speaking","Listening"]
+};
+function loadData(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORE_KEY));
+    const loaded=saved?{...structuredClone(initial),...saved,profile:{...initial.profile,...saved.profile}}:structuredClone(initial);
+    const seedKey="myStudyDiary.schoolOutcomesSeeded.v1";
+    if(!localStorage.getItem(seedKey)){
+      loaded.subjects=(loaded.subjects||[]).map(subject=>{
+        const topics=starterOutcomes[subject.id];
+        if(!topics)return subject;
+        const outcomes=Array.isArray(subject.outcomes)?[...subject.outcomes]:[];
+        const existing=new Set(outcomes.map(o=>(o.text||"").trim().toLowerCase()));
+        topics.forEach((topic,index)=>{
+          if(!existing.has(topic.toLowerCase()))outcomes.push({id:"starter-"+subject.id+"-"+index,text:topic,done:false,status:"learn"});
+        });
+        return {...subject,outcomes};
+      });
+      localStorage.setItem(seedKey,"true");
+    }
+    return loaded;
+  }catch{return structuredClone(initial)}
+}
 function save(){localStorage.setItem(STORE_KEY,JSON.stringify(data));renderAll()}
 function escapeHTML(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function dateKey(d){const date=new Date(d);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-")}
