@@ -30,6 +30,7 @@
         <button class="nav-link" data-page="grades"><span class="nav-icon">↗</span> Grades tracker</button>
         <button class="nav-link" data-page="notes"><span class="nav-icon">▧</span> Notes library</button>
         <button class="nav-link" data-page="focus"><span class="nav-icon">◷</span> Focus room</button>
+        <button class="nav-link" data-page="hub"><span class="nav-icon">✧</span> Study hub</button>
       </nav>
       <div class="side-label side-label-lower">YOUR JOURNEY</div>
       <div class="journey-card">
@@ -138,6 +139,23 @@
       <section class="page" id="page-focus">
         <div class="focus-intro"><span class="eyebrow">A LITTLE TIME JUST FOR YOU</span><h1>Welcome to your <em>focus room.</em></h1><p class="subheading">Take a breath. Pick one goal. Begin when you're ready.</p></div>
         <div class="focus-layout"><article class="focus-card"><div class="focus-orbit">✿</div><span class="eyebrow">FOCUS SESSION</span><div class="timer-display" id="timerDisplay">25:00</div><p id="timerStatus">A fresh start is always possible.</p><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="45">45 min</button><button class="preset" data-minutes="60">60 min</button></div><div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="secondary-button" id="timerReset">Reset</button></div><div class="focus-note">✧ &nbsp; Rest your eyes and stretch during breaks.</div></article><article class="panel focus-side"><span class="eyebrow">YOUR FOCUS HABITS</span><h3>Small sessions add up.</h3><div class="focus-stat"><span>Minutes focused today</span><strong id="focusToday">0 min</strong></div><div class="focus-stat"><span>Total focus sessions</span><strong id="focusSessions">0</strong></div><div class="focus-tip"><span>☁</span><div><strong>A tiny tip</strong><p>Put your phone away, keep some water nearby, and focus on just one task.</p></div></div></article></div>
+      </section>
+
+      <section class="page" id="page-hub">
+        <div class="page-intro"><div><span class="eyebrow">YOUR PERSONAL STUDY TOOLKIT</span><h1>Study <em>hub.</em></h1><p class="subheading">Resources, revision practice and little goals in one organised place.</p></div></div>
+        <article class="panel hub-search-panel"><label class="eyebrow" for="hubSearch">SEARCH YOUR STUDY SPACE</label><input id="hubSearch" class="search-input hub-search" placeholder="Search resources, flashcards, mistakes and goals…"><div id="hubSearchResults" class="hub-results"></div></article>
+        <div class="hub-grid">
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">YOUR MATERIALS</span><h3>Study library</h3></div><button class="primary-button" id="addResource">＋ Add resource</button></div><p class="muted">Save links and organise resources by subject and topic.</p><div id="resourceList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">LEARN BY RECALLING</span><h3>Flashcards</h3></div><button class="primary-button" id="addFlashcard">＋ Add card</button></div><div id="flashcardArea"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">LEARN FROM PRACTICE</span><h3>Mistake notebook</h3></div><button class="primary-button" id="addMistake">＋ Log mistake</button></div><div id="mistakeList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">PAST PAPER PRACTICE</span><h3>Paper tracker</h3></div><button class="primary-button" id="addPaper">＋ Add attempt</button></div><div id="paperList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">SMALL DAILY STEPS</span><h3>Study log</h3></div><button class="primary-button" id="addStudyLog">＋ Log study</button></div><div id="studyLogList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">KEEP MOVING FORWARD</span><h3>Academic goals</h3></div><button class="primary-button" id="addGoal">＋ Add goal</button></div><div id="goalList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">IMPORTANT DATES</span><h3>Exam countdown</h3></div><button class="primary-button" id="addExam">＋ Add exam</button></div><div id="examList" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h3>Favourites & recently opened</h3></div></div><div id="hubRecent" class="hub-list"></div></article>
+          <article class="panel hub-card"><div class="panel-heading"><div><span class="eyebrow">RESTORE WHEN NEEDED</span><h3>Recycle bin</h3></div></div><div id="hubTrash" class="hub-list"></div></article>
+        </div>
+        <article class="panel hub-export"><div><span class="eyebrow">KEEP A COPY</span><h3>Export your notes</h3><p class="muted">Download all your saved notes as a readable text file.</p></div><button class="secondary-button" id="exportNotes">Export notes</button></article>
       </section>
 
       <section class="page" id="page-settings">
